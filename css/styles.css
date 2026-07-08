@@ -69,7 +69,7 @@ p { margin: 0 0 1em; color: var(--ink-soft); }
 .wrap {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 20px;
 }
 
 /* ---------- Header ---------- */
@@ -198,7 +198,7 @@ header.site.scrolled { box-shadow: 0 4px 18px rgba(46, 42, 40, 0.06); }
   grid-template-columns: 1.1fr 0.9fr;
   gap: 48px;
   align-items: center;
-  padding: 64px 0 40px;
+  padding: 64px 20px 40px;
 }
 .hero p.lead { font-size: 1.15rem; max-width: 46ch; }
 .hero-figure {
