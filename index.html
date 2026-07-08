@@ -3,13 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Babymassage &amp; Schlafberatung | Ruby rund um dein Baby | Hürth</title>
+<title>RUBY rund um dein Baby</title>
 <meta name="description" content="Babymassage in familiärer Atmosphäre, individuelle Schlafberatung für Euch und euer Baby und Unterstützung beim ersten Füttern. RUBY rund um dein Baby in Hürth — auch in Frechen, Kerpen und Köln.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/favicon-32.png">
 <link rel="stylesheet" href="css/styles.css">
+
+<!-- Smarter Design-Block für die klare Trennung von Einzelleistungen & Kursen -->
+<style>
+  .offer-split-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    margin-top: 32px;
+  }
+  
+  .offer-column {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .offer-column-title {
+    font-family: var(--font-display);
+    color: var(--dusk-deep, #2c3e50);
+    border-bottom: 2px solid var(--line, #eaeaea);
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+    font-size: 1.5rem;
+  }
+  
+  .offer-column p.subtitle {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    margin-top: -16px;
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  .grid-offers {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  /* Schicke, interaktive Action-Links statt langweiligem Standard-Text */
+  .action-pill-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding: 10px 16px;
+    background: #fff;
+    border: 1px solid var(--line, #eaeaea);
+    border-radius: 8px;
+    color: var(--clay-deep, #b85c48);
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+  }
+
+  .action-pill-link:hover {
+    background: var(--clay, #b85c48);
+    color: #fff;
+    border-color: var(--clay, #b85c48);
+    transform: translateY(-1px);
+  }
+
+  .action-pill-link .arrow {
+    margin-left: 8px;
+    transition: transform 0.2s;
+  }
+  
+  .action-pill-link:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  @media (min-width: 992px) {
+    .offer-split-container {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .grid-offers {
+      grid-template-columns: 1fr; /* Hält die Karten innerhalb der Spalten sauber untereinander */
+    }
+  }
+</style>
 </head>
 <body>
 
@@ -41,7 +122,7 @@
 <main>
   <section class="wrap hero">
     <div>
-      <span class="eyebrow">Babymassage · Schlafcoaching · Beikost · Hürth</span>
+      <span class="eyebrow">Babymassage · Schlafcoaching · Beikost · Eltern-Kind-Kurse</span>
       <h1>Alles über Ruby — rund um dein Baby</h1>
       <p class="lead">Über meine vier eigenen Kinder und mein Umfeld im Mama-Dasein habe ich hautnah mitbekommen, wie wichtig eine liebevolle, professionelle Begleitung ist. Als gelernte Kinderkrankenschwester begleite ich Euch und Euer Baby durch Schlaf, Beikost, Entspannung und Schmerzlinderung.</p>
       <p>Ich weiß, wie schwer es geworden ist, eine Hebamme zu finden — deshalb arbeite ich gerne Hand in Hand mit Eurer Hebamme, damit Ihr rundum gut betreut seid.</p>
@@ -61,45 +142,86 @@
     </svg>
   </div>
 
+  <!-- Überarbeiteter Angebots-Bereich mit klarer logischer Trennung -->
   <section class="tinted">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Meine Leistungen</span>
-        <h2>Vier Wege, wie ich Euch unterstützen kann</h2>
+        <span class="eyebrow">Mein Angebot im Überblick</span>
+        <h2>Zwei Wege für Eure gemeinsame Zeit</h2>
       </div>
-      <div class="grid-services">
-        <div class="card">
-          <div class="thumb"><img src="images/babymassage-thumb.avif" alt="Babymassage"></div>
-          <div class="body">
-            <h3>Babymassage</h3>
-            <p>Geborgenheit, Nähe und Linderung bei Unruhe oder Koliken — im Einzeltermin oder im Kurs.</p>
-            <a href="leistungen.html#babymassage" class="more-link" style="display: inline-block; margin-top: 12px; color: var(--clay-deep); font-weight: 500; text-decoration: underline;">Details &amp; Preise →</a>
+
+      <div class="offer-split-container">
+        
+        <!-- LINKER BEREICH: Individuelle Leistungen (1:1) -->
+        <div class="offer-column">
+          <h3 class="offer-column-title">Für Euch persönlich (1:1 Beratung)</h3>
+          <p class="subtitle">Ganz flexibel für Euch als Familie. Diese Termine stimmen wir individuell ab — bei mir, online oder ganz entspannt bei Euch zu Hause.</p>
+          
+          <div class="grid-offers">
+            <div class="card">
+              <div class="thumb"><img src="images/babyschlafcoaching-thumb.avif" alt="Babyschlafcoaching"></div>
+              <div class="body">
+                <h3>Babyschlafcoaching</h3>
+                <p>Zurück in erholsame Nächte — ohne Schreienlassen, mit einem sanften Weg, der zu Eurer Familie passt.</p>
+                <a href="leistungen.html#schlafcoaching" class="action-pill-link">Ablauf &amp; Pakete ansehen <span class="arrow">→</span></a>
+              </div>
+            </div>
+            
+            <div class="card">
+              <div class="thumb"><img src="images/beikostberatung-leistung.avif" alt="Beikostberatung"></div>
+              <div class="body">
+                <h3>Beikostberatung</h3>
+                <p>Breikost oder Baby-led Weaning? Individuelle Antworten auf all Eure Fragen rund ums gesunde Zufüttern.</p>
+                <a href="leistungen.html#beikost" class="action-pill-link">Beratung ansehen <span class="arrow">→</span></a>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="thumb"><img src="images/kinesiotaping-leistung.avif" alt="Kinesiotaping"></div>
+              <div class="body">
+                <h3>Kinesiotaping</h3>
+                <p>Sanfte, medikamentenfreie Linderung typischer Beschwerden während der Schwangerschaft und im Wochenbett.</p>
+                <a href="leistungen.html#kinesiotaping" class="action-pill-link">Anwendungsbereiche prüfen <span class="arrow">→</span></a>
+              </div>
+            </div>
+            
+            <div class="card">
+              <div class="thumb"><img src="images/babymassage-thumb.avif" alt="Einzel-Babymassage"></div>
+              <div class="body">
+                <h3>Einzel-Babymassage</h3>
+                <p>Exklusive Wohlfühlzeit für Dein Baby bei Euch zu Hause — inklusive gezielter Griffe gegen Koliken.</p>
+                <a href="leistungen.html#babymassage" class="action-pill-link">Einzeltermin anfragen <span class="arrow">→</span></a>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="card">
-          <div class="thumb"><img src="images/babyschlafcoaching-thumb.avif" alt="Babyschlafcoaching"></div>
-          <div class="body">
-            <h3>Babyschlafcoaching</h3>
-            <p>Zurück in erholsame Nächte — ohne Schreienlassen, mit einem Weg, der zu Eurer Familie passt.</p>
-            <a href="leistungen.html#schlafcoaching" class="more-link" style="display: inline-block; margin-top: 12px; color: var(--clay-deep); font-weight: 500; text-decoration: underline;">Details &amp; Preise →</a>
+
+        <!-- RECHTER BEREICH: Gruppenkurse (Kooperation) -->
+        <div class="offer-column">
+          <h3 class="offer-column-title">Gemeinsam in der Gruppe (Kurse)</h3>
+          <p class="subtitle">In Kooperation mit der <strong>Hebammenpraxis Familienbande</strong> in Alt-Hürth. Perfekt für den Austausch mit anderen Eltern in derselben Lebensphase.</p>
+          
+          <div class="grid-offers">
+            <div class="card">
+              <div class="thumb"><img src="images/mutter-baby-laechelt.avif" alt="Babymassage Kurs"></div>
+              <div class="body">
+                <h3>Babymassage-Kurs</h3>
+                <p>Über 5 Termine erlernt ihr in kleiner Runde die Ganzkörpermassage. Zeit für Wellness und wertvollen Austausch.</p>
+                <a href="kurse.html" class="action-pill-link">Kurstermine &amp; Anmeldung <span class="arrow">→</span></a>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="thumb"><img src="images/baby-holding-parent.avif" alt="Eltern Kind Kurs"></div>
+              <div class="body">
+                <h3>Eltern-Kind-Kurs (1. Lebensjahr)</h3>
+                <p>Begleitung durch alle Entwicklungsphasen. Spiel und Bewegung fürs Baby, offene Gespräche für die Eltern.</p>
+				<a href="kurse.html" class="action-pill-link">Kurstermine &amp; Anmeldung <span class="arrow">→</span></a>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="card">
-          <div class="thumb"><img src="images/beikostberatung-leistung.avif" alt="Beikostberatung"></div>
-          <div class="body">
-            <h3>Beikostberatung</h3>
-            <p>Breikost oder Baby-led Weaning? Antworten auf all Eure Fragen rund ums Zufüttern.</p>
-            <a href="leistungen.html#beikost" class="more-link" style="display: inline-block; margin-top: 12px; color: var(--clay-deep); font-weight: 500; text-decoration: underline;">Details &amp; Preise →</a>
-          </div>
-        </div>
-        <div class="card">
-          <div class="thumb"><img src="images/kinesiotaping-leistung.avif" alt="Kinesiotaping"></div>
-          <div class="body">
-            <h3>Kinesiotaping</h3>
-            <p>Sanfte Linderung typischer Beschwerden in und nach der Schwangerschaft — ganz ohne Medikamente.</p>
-            <a href="leistungen.html#kinesiotaping" class="more-link" style="display: inline-block; margin-top: 12px; color: var(--clay-deep); font-weight: 500; text-decoration: underline;">Details &amp; Preise →</a>
-          </div>
-        </div>
+
       </div>
     </div>
   </section>
