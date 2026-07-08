@@ -281,6 +281,48 @@ section.tinted { background: var(--paper-deep); }
   border-top: 1px dashed var(--line);
 }
 
+/* Service card meta row (age / location hints) */
+.meta-row {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--moss);
+  background: rgba(92, 107, 78, 0.1);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-bottom: 0.8em;
+}
+
+/* FAQ accordion */
+.faq { display: grid; gap: 12px; }
+.faq-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 4px 22px;
+}
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--dusk-deep);
+  padding: 16px 28px 16px 0;
+  position: relative;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  right: 0; top: 14px;
+  font-size: 1.3rem;
+  color: var(--clay-deep);
+  transition: transform 0.2s ease;
+}
+.faq-item[open] summary::after { content: "–"; }
+.faq-item p { padding-bottom: 18px; margin: 0; }
+
 /* Quote / intro block */
 .quote-block {
   border-left: 3px solid var(--clay);
