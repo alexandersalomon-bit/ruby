@@ -10,6 +10,62 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/favicon-32.png">
 <link rel="stylesheet" href="css/styles.css">
+
+<!-- Kleiner, smarter Style-Block speziell für das neue, kompakte Leistungs-Layout -->
+<style>
+  .services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-bottom: 60px;
+  }
+  .service-row {
+    display: flex;
+    flex-direction: column;
+    background: var(--paper, #ffffff);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  }
+  .service-image {
+    width: 100%;
+    min-height: 240px;
+    max-height: 320px;
+  }
+  .service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .service-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .service-content h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+  }
+
+  /* Ab Desktop-Breite (768px) rücken Bild und Text elegant nebeneinander */
+  @media (min-width: 768px) {
+    .service-row {
+      flex-direction: row;
+      min-height: 320px;
+    }
+    .service-image {
+      flex: 0 0 35%; /* Bild nimmt exakt 35% der Breite ein und bleibt kompakt */
+      max-width: 35%;
+      max-height: none;
+    }
+    .service-content {
+      flex: 1;
+      padding: 40px; /* Mehr Raum für den Text auf großen Bildschirmen */
+    }
+  }
+</style>
 </head>
 <body>
 
@@ -47,48 +103,60 @@
 
   <section style="padding-top:0;">
     <div class="wrap">
-      <div class="grid-services">
+      <div class="services-list">
 
-        <div class="card">
-          <div class="thumb"><img src="images/babymassage-leistung.avif" alt="Babymassage"></div>
-          <div class="body">
-            <h3>Babymassage</h3>
-            <p class="meta-row"><!-- BITTE PRÜFEN: Altersangabe an eure tatsächliche Praxis anpassen -->Ab der 4.–6. Lebenswoche bis zum Krabbelalter</p>
+        <!-- Leistung 1: Babymassage -->
+        <div class="service-row" id="babymassage">
+          <div class="service-image">
+            <img src="images/babymassage-leistung.avif" alt="Babymassage">
+          </div>
+          <div class="service-content">
+            <h2>Babymassage</h2>
+            <p class="meta-row">Ab der 4.–6. Lebenswoche bis zum Krabbelalter</p>
             <p>Babys genießen die liebevollen Berührungen einer Massage — sie fühlen sich geborgen, und das Urvertrauen wird gestärkt. Auch bei Koliken oder Unruhezuständen kann die Massage wundervoll entspannen. Auch Frühgeborene profitieren von der körperlichen Nähe.</p>
-            <p>Ich biete Einzeltermine an — bei mir oder gerne auch bei Euch zu Hause <!-- BITTE PRÜFEN: Fahrtkosten-Regelung -->(Fahrtkosten innerhalb von 10 km inklusive, danach 0,30 €/km) —, sowie fortlaufende Kurse in gemütlicher Atmosphäre mit ca. fünf anderen Babys.</p>
+            <p>Ich biete Einzeltermine an — bei mir oder gerne auch bei Euch zu Hause (Fahrtkosten innerhalb von 10 km inklusive, danach 0,30 €/km) —, sowie fortlaufende Kurse in gemütlicher Atmosphäre mit ca. fünf anderen Babys.</p>
             <div class="price">Einzelbabymassage: 90 € · 60 Minuten<br>Kurse: Preise & Termine bei der Hebammenpraxis Familienbande</div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="thumb"><img src="images/babyschlafcoaching-leistung.avif" alt="Babyschlafcoaching"></div>
-          <div class="body">
-            <h3>Babyschlafcoaching</h3>
-            <p class="meta-row"><!-- BITTE PRÜFEN: Altersangabe an eure tatsächliche Praxis anpassen -->Ab dem 6. Lebensmonat</p>
+        <!-- Leistung 2: Schlafcoaching -->
+        <div class="service-row" id="schlafcoaching">
+          <div class="service-image">
+            <img src="images/babyschlafcoaching-leistung.avif" alt="Babyschlafcoaching">
+          </div>
+          <div class="service-content">
+            <h2>Babyschlafcoaching</h2>
+            <p class="meta-row">Ab dem 6. Lebensmonat</p>
             <p>Fühlt Ihr Euch müde und erschöpft, sehnt Ihr Euch nach entspannten Nächten? Mit meiner Beratung lernt Ihr das Schlafverhalten Eures Kindes zu verstehen und es optimal in seiner Schlafentwicklung zu unterstützen — ganz ohne Schreienlassen.</p>
             <p>Wir klären gemeinsam alle Fragen rund ums Schlafen und erarbeiten einen Weg aus Eurer Schlaflosigkeit, der zu Euch passt. Die Begleitung findet nach Wunsch bei Euch zu Hause, bei mir oder telefonisch/per Video statt.</p>
             <div class="price">Babyschlafcoaching (Kennenlerngespräch, Auswertung, Begleitung, Nachgespräch): 240 €<br>Informationsgespräch: 45 € · 30 Minuten</div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="thumb"><img src="images/beikostberatung-leistung.avif" alt="Beikostberatung"></div>
-          <div class="body">
-            <h3>Beikostberatung</h3>
-            <p class="meta-row"><!-- BITTE PRÜFEN: Altersangabe an eure tatsächliche Praxis anpassen -->Rund um die Beikostreife, meist zwischen dem 5. und 7. Monat</p>
+        <!-- Leistung 3: Beikostberatung -->
+        <div class="service-row" id="beikost">
+          <div class="service-image">
+            <img src="images/beikostberatung-leistung.avif" alt="Beikostberatung">
+          </div>
+          <div class="service-content">
+            <h2>Beikostberatung</h2>
+            <p class="meta-row">Rund um die Beikostreife, meist zwischen dem 5. und 7. Monat</p>
             <p>Ab wann und was füttere ich zu — Breikost oder Baby-led Weaning? Wie viel Essen braucht mein Baby am Anfang und später? Ich beantworte Eure Fragen in einem persönlichen Gespräch bei Euch zu Hause, bei mir oder am Telefon.</p>
             <div class="price">Ca. einstündiges Beratungsgespräch: 90 €</div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="thumb"><img src="images/kinesiotaping-thumb.avif" alt="Kinesiotaping"></div>
-          <div class="body">
-            <h3>Kinesiotaping</h3>
+        <!-- Leistung 4: Kinesiotaping -->
+        <div class="service-row" id="kinesiotaping">
+          <div class="service-image">
+            <img src="images/kinesiotaping-thumb.avif" alt="Kinesiotaping">
+          </div>
+          <div class="service-content">
+            <h2>Kinesiotaping</h2>
             <p class="meta-row">Während der Schwangerschaft und im Wochenbett</p>
             <p>In der Schwangerschaft entstehen typische Beschwerden durch Gewichtszunahme, Wassereinlagerung und Verspannungen. Kinesiotaping lindert diese ganz ohne Medikamente — die Wirkung setzt meist unmittelbar ein und hält bis zu fünf Tage an.</p>
             <p>Anwendungsbeispiele: Übelkeit, Kopfschmerzen/Migräne, Verspannungen, Karpaltunnelsyndrom, Unterstützung des Bauches, Hüftschmerzen, Rückbildung, Lochialstau.</p>
-            <div class="price"><!-- BITTE PRÜFEN: konkreten Preis/Richtwert eintragen -->ab 35 € · je nach Anwendungsbereich</div>
+            <div class="price">ab 35 € · je nach Anwendungsbereich</div>
           </div>
         </div>
 
@@ -127,7 +195,6 @@
         </details>
         <details class="faq-item">
           <summary>Was passiert, wenn ich einen Termin absagen muss?</summary>
-          <!-- BITTE PRÜFEN: konkrete Frist/Regel eintragen -->
           <p>Verschiebungen sind kein Problem, wenn Ihr Euch möglichst frühzeitig meldet. Bei Absagen weniger als 24 Stunden vor dem Termin behalte ich mir vor, den Termin anteilig zu berechnen.</p>
         </details>
       </div>
